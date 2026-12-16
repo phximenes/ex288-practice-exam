@@ -55,13 +55,13 @@ sim_ns() {
   esac
 }
 assert_v3_ns() {
-  case "$1" in "$INFRA_NS"|agate|birch|coral|dune|elm|frost|granite|heather|indigo|elm-shared|crimson|quartz|ember|harbor|cobalt|willow|falcon|tundra|onyx|cedar|glacier|copper|violet|lantern|summit|orchard|copper-shared|jasper|maple|obsidian|saffron|raven|tekton-reforco|amber|basalt|jade|sequoia|pearl|topaz|lotus-dev|lotus-prod|phoenix) ;; *) die "namespace nao autorizado: $1" ;; esac
+  case "$1" in "$INFRA_NS"|agate|birch|coral|dune|elm|frost|granite|heather|indigo|elm-shared|crimson|quartz|ember|harbor|cobalt|willow|falcon|tundra|onyx|cedar|glacier|copper|violet|lantern|summit|orchard|copper-shared|jasper|maple|obsidian|saffron|raven|tekton-reforco|maven-nexus|amber|basalt|jade|sequoia|pearl|topaz|lotus-dev|lotus-prod|phoenix) ;; *) die "namespace nao autorizado: $1" ;; esac
 }
 
 # Exclusao limitada aos nomes exatos das tarefas e simulados; nunca a infra.
 assert_lab_task_ns() {
   case "$1" in
-    agate|birch|coral|dune|elm|frost|granite|heather|indigo|elm-shared|crimson|quartz|ember|harbor|cobalt|willow|falcon|tundra|onyx|cedar|glacier|copper|violet|lantern|summit|orchard|copper-shared|jasper|maple|obsidian|saffron|raven|tekton-reforco|amber|basalt|jade|sequoia|pearl|topaz|lotus-dev|lotus-prod|phoenix) ;;
+    agate|birch|coral|dune|elm|frost|granite|heather|indigo|elm-shared|crimson|quartz|ember|harbor|cobalt|willow|falcon|tundra|onyx|cedar|glacier|copper|violet|lantern|summit|orchard|copper-shared|jasper|maple|obsidian|saffron|raven|tekton-reforco|maven-nexus|amber|basalt|jade|sequoia|pearl|topaz|lotus-dev|lotus-prod|phoenix) ;;
     *) die "projeto fora da lista de tarefas do laboratorio: $1" ;;
   esac
 }

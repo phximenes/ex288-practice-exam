@@ -1,0 +1,84 @@
+# Estado inicial do reforco "Maven e Nexus no pipeline" (08-cicd-pipelines/reforco-maven-nexus.md).
+# O pipeline falha de proposito: o Maven nao sabe que os artefatos estao no Nexus do laboratorio.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: maven-work
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: fetch-source
+spec:
+  description: Copia o projeto Maven do ConfigMap hello-maven-src para o workspace. Faz o papel do git-clone; nao precisa ser alterada.
+  workspaces:
+    - name: output
+  volumes:
+    - name: src
+      configMap:
+        name: hello-maven-src
+  steps:
+    - name: copy
+      image: registry.access.redhat.com/ubi9/ubi-minimal:latest
+      volumeMounts:
+        - name: src
+          mountPath: /src
+      script: |
+        #!/bin/sh
+        set -eu
+        cd "$(workspaces.output.path)"
+        rm -rf app
+        mkdir -p app/src/main/java/org/ex288
+        cp /src/pom.xml app/pom.xml
+        cp /src/App.java app/src/main/java/org/ex288/App.java
+        chmod -R g+rwX app
+        find app -type f
+---
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: mvn-package
+spec:
+  workspaces:
+    - name: source
+  params:
+    - name: app_path
+      type: string
+      default: app
+  steps:
+    - name: build
+      image: registry.access.redhat.com/ubi9/openjdk-17:latest
+      workingDir: $(workspaces.source.path)/$(params.app_path)
+      script: |
+        #!/bin/sh
+        set -eu
+        mvn -B clean package
+        ls -l target/*.jar
+---
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: maven-ci
+spec:
+  workspaces:
+    - name: shared
+  tasks:
+    - name: fetch
+      taskRef:
+        name: fetch-source
+      workspaces:
+        - name: output
+          workspace: shared
+    - name: build
+      runAfter:
+        - fetch
+      taskRef:
+        name: mvn-package
+      workspaces:
+        - name: source
+          workspace: shared

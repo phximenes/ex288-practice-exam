@@ -49,6 +49,7 @@ TASKS = {
     "7": ("Helm", "07-helm/exercicios.md", "07"),
     "8": ("CI/CD", "08-cicd-pipelines/exercicios.md", "08"),
     "9": ("Reforço Tekton", "08-cicd-pipelines/reforco-tekton.md", "tekton-reforco"),
+    "10": ("Reforço Maven e Nexus", "08-cicd-pipelines/reforco-maven-nexus.md", "maven-nexus"),
 }
 SIM_NS = {
     "R": ("jasper", "maple", "obsidian", "saffron", "raven"),
@@ -58,7 +59,7 @@ SIM_NS = {
 }
 def target_names(data):
     if data.get("mode") == "task" and str(data.get("task")) in TASKS:
-        return [["agate","birch","coral","dune","elm","frost","granite","heather","indigo","tekton-reforco"][int(data["task"])]] + (["elm-shared"] if str(data["task"]) == "4" else [])
+        return [["agate","birch","coral","dune","elm","frost","granite","heather","indigo","tekton-reforco","maven-nexus"][int(data["task"])]] + (["elm-shared"] if str(data["task"]) == "4" else [])
     if data.get("mode") == "exam" and data.get("variant") in SIM_NS:
         return list(SIM_NS[data["variant"]])
     return None

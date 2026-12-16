@@ -19,6 +19,8 @@ Laboratório prático de preparação para a certificação Red Hat EX288, com f
 
 [T8 — Maven e Triggers](08-cicd-pipelines/reforco-tekton.md), disponível também no portal (T9, exercício adicional). **Não validado no cluster.**
 
+[T8 — Maven e Nexus no pipeline](08-cicd-pipelines/reforco-maven-nexus.md) ([solução](08-cicd-pipelines/reforco-maven-nexus-solucao.md)), no portal como T10: o Maven não encontra as dependências e a correção é entregar ao pipeline um `settings.xml` (workspace) ou o parâmetro `MAVEN_MIRROR_URL` da Task `maven` do Operator. **Validado no cluster em 2026-12-16.**
+
 ## Como usar cada task
 
 Cada pasta tem `README.md` (o que a task pede, caminho mais rápido, variações, armadilhas, onde achar na doc), `exercicios.md` (resultado esperado, sem passo a passo) e `solucao.md`. Scripts em [scripts/](scripts/): `preparar-0N.sh`, `validar-0N.sh` (PASS/FAIL por exercício; sai ≠ 0 se algo falhar) e `limpar-0N.sh`.
