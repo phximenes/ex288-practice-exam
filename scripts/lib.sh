@@ -83,7 +83,16 @@ new_project() {  # <nome completo ex288-v3-*>
   done
   [ "$(oc get project "$ns" -o jsonpath='{.status.phase}' 2>/dev/null)" = Terminating ] && die "$ns continua em remocao (Terminating) apos 3 min"
   if ! oc get project "$ns" >/dev/null 2>&1; then
-    printf 'apiVersion: project.openshift.io/v1\nkind: ProjectRequest\nmetadata:\n  name: %s\ndisplayName: %s\n' "$ns" "$ns" | oc create -f - >/dev/null
+    # Na remocao, o RoleBinding do dono some antes do namespace: para quem nao e cluster-admin o projeto deixa de aparecer
+    # (a espera acima termina), mas ele ainda existe, e o ProjectRequest responde AlreadyExists. VERIFICADO em 2026-12-16
+    # (OpenShift 5.0.0, usuario developer, projeto com objetos do Tekton): limpar seguido de preparar abortava aqui.
+    # Por isso a criacao e repetida por ate 3 min.
+    local err=""
+    for i in $(seq 1 60); do
+      err="$(printf 'apiVersion: project.openshift.io/v1\nkind: ProjectRequest\nmetadata:\n  name: %s\ndisplayName: %s\n' "$ns" "$ns" | oc create -f - 2>&1 >/dev/null)" && break
+      case "$err" in *AlreadyExists*) [ "$i" = 1 ] && echo "(o projeto $ns ainda esta sendo removido; tentando de novo...)"; sleep 3 ;; *) die "nao consegui criar o projeto $ns: $err" ;; esac
+    done
+    oc get project "$ns" >/dev/null 2>&1 || die "o projeto $ns nao ficou disponivel apos 3 min (a remocao anterior terminou? ele pertence a outro usuario?)"
   fi
   oc label namespace "$ns" ex288-lab=v3 --overwrite >/dev/null 2>&1 || true
 }
