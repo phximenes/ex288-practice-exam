@@ -10,7 +10,7 @@ Este material **complementa**, sem substituir, as oito tasks e scripts já exist
 - **Não rode `scripts/infra-up.sh` apenas para iniciar o simulado**: ele faz force-push nos cinco repositórios de treinamento e pode sobrescrever alterações suas no Gitea.
 - Use `bash scripts/checar-infra.sh` para verificar a infra; `bash scripts/credenciais.sh --show` para consultar credenciais locais.
 - Os projetos do laboratório têm **nomes fixos** (o do aquecimento é `agate`); só a infraestrutura usa o prefixo `ex288-v3-` (`ex288-v3-infra`). Os scripts recusam nomes fora da lista do laboratório (`scripts/lib.sh`) e nenhum dos scripts adicionais remove o projeto de infraestrutura.
-- Soluções das tasks originais continuam nas pastas existentes; este diretório não entrega soluções.
+- As soluções das tasks T1–T8 continuam nas pastas existentes (`0N-*/solucao.md`). Neste diretório só o aquecimento T0 tem solução: [`00-imagem-solucao.md`](00-imagem-solucao.md), com o status de validação dito no topo do arquivo.
 
 ## Ordem do treino
 
@@ -26,7 +26,7 @@ Este material **complementa**, sem substituir, as oito tasks e scripts já exist
 | 7 | Helm | `bash scripts/preparar-07.sh` | `bash scripts/validar-07.sh` |
 | 8 | CI/CD / Tekton | `bash scripts/preparar-08.sh` | `bash scripts/validar-08.sh` |
 
-Enunciados detalhados: `00-imagem.md` e `01-08-roteiro.md`. Para os critérios completos, consulte `0N-*/exercicios.md` na raiz.
+Enunciados detalhados: `00-imagem.md` (solução em `00-imagem-solucao.md`) e `01-08-roteiro.md`. Para os critérios completos, consulte `0N-*/exercicios.md` na raiz.
 
 ## Execução sugerida
 
