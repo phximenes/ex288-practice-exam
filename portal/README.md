@@ -28,7 +28,7 @@ Abra **http://127.0.0.1:8765** na mesma máquina ou **http://IP-DA-MÁQUINA:8765
 - **Não há autenticação**: qualquer um que alcance a porta pode preparar, validar e limpar namespaces com o login `oc` desta workstation. Restrinja a porta no firewall a redes confiáveis e não publique em Route.
 - Não pede nem armazena senha do OpenShift. Os subprocessos herdam o `KUBECONFIG` e `PATH` locais. A conta logada precisa de permissões adequadas para preparar e corrigir o lab.
 - Não executa comandos arbitrários enviados pelo navegador: somente os scripts permitidos com parâmetros enumerados.
-- Checkboxes, cronômetros e notas ficam no `localStorage` **deste navegador** e não alteram a nota. No simulado, o cronômetro é regressivo (3 h), pausa ao registrar a nota e para em 0:00:00 com um aviso, sem bloquear a validação.
+- Checkboxes, cronômetros e notas ficam no `localStorage` **deste navegador** e não alteram a nota. No simulado, o cronômetro é regressivo (3 h), pausa ao registrar a nota e para em 0:00:00 com um aviso, sem bloquear a validação. Na página **Nota final**, **Zerar todas as correções** apaga as notas de todas as variantes guardadas neste navegador; checklists e cronômetros ficam como estão.
 - **Preparar** pode criar/alterar recursos do simulado. Use conscientemente e não reinicie a preparação no meio da prova.
 - O backend só lê enunciados, nunca serve `solucao.md`.
 - A validação existente pode ser mais restritiva do que equivalência funcional: este portal **não reescreve** os validadores do Pedro.

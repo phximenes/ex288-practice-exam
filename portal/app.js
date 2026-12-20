@@ -386,6 +386,7 @@ function renderGrade() {
   v.className = reinforcement ? 'verdict' : v.className;
   $('grade-details').textContent = g ? g.output : 'Nenhuma correção registrada para a variante ' + state.variant + '. Valide o simulado para ver a nota aqui.';
   $('grade-when').textContent = g && g.at ? new Date(g.at).toLocaleString('pt-BR') : '';
+  $('grades-reset').disabled = !Object.keys(state.grades).length;
 }
 
 function recordGrade(output) {
@@ -537,6 +538,15 @@ $('timer-reset').onclick = async () => {
   const ok = await confirmDialog('Reiniciar cronômetro?', exam ? `O tempo volta para ${fmt(examDuration())}.` : 'O tempo desta tarefa volta para zero.', 'Reiniciar');
   if (!ok) return;
   const t = currentTimer(); t.acc = 0; t.since = null; save(); renderTimer();
+};
+$('grades-reset').onclick = async () => {
+  const feitas = Object.keys(state.grades).sort();
+  if (!feitas.length) return;
+  const nomes = feitas.map(v => v === 'R' ? 'Reforço final' : 'Variante ' + v).join(', ');
+  const ok = await confirmDialog('Zerar todas as correções?',
+    `Apaga a nota e a saída da correção guardadas neste navegador: ${nomes}. Checklists, cronômetros e o cluster não mudam.`, 'Zerar correções');
+  if (!ok) return;
+  state.grades = {}; save(); renderGrade();
 };
 $('secret-toggle').onclick = () => {
   const s = $('secret'), b = $('secret-toggle');

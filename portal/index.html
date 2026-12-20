@@ -120,6 +120,7 @@ h1.page-title{font-family:var(--display);font-size:28px;font-weight:500;line-hei
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border-soft)}
 .card-head h2{font-family:var(--display);font-size:16px;font-weight:600;margin:0}
 .card-meta{font-size:13px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.grade-actions{display:flex;justify-content:flex-end;margin-bottom:20px}
 .card-body{padding:20px}
 .rail{display:flex;flex-direction:column;gap:20px;position:sticky;top:calc(var(--mast) + 28px)}
 
@@ -352,6 +353,7 @@ dialog::backdrop{background:#151515a6}
     </section>
 
     <section id="grade-page" hidden>
+      <div class="grade-actions"><button class="btn btn-danger" id="grades-reset">Zerar todas as correções</button></div>
       <section class="card">
         <div class="grade-grid">
           <div class="stat"><p class="stat-label">Nota estimada</p><p class="stat-value" id="grade-value">—<small> / 300</small></p><span class="verdict" id="grade-verdict"></span></div>
