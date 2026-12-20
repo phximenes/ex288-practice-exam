@@ -9,7 +9,7 @@ Este material **complementa**, sem substituir, as oito tasks e scripts já exist
 - Infra: Gitea e Nexus **já existentes** no projeto `ex288-v3-infra`.
 - **Não rode `scripts/infra-up.sh` apenas para iniciar o simulado**: ele faz force-push nos cinco repositórios de treinamento e pode sobrescrever alterações suas no Gitea.
 - Use `bash scripts/checar-infra.sh` para verificar a infra; `bash scripts/credenciais.sh --show` para consultar credenciais locais.
-- Todos os scripts adicionais usam prefixo `ex288-v3-`; nenhum remove o projeto de infraestrutura.
+- Os projetos do laboratório têm **nomes fixos** (o do aquecimento é `agate`); só a infraestrutura usa o prefixo `ex288-v3-` (`ex288-v3-infra`). Os scripts recusam nomes fora da lista do laboratório (`scripts/lib.sh`) e nenhum dos scripts adicionais remove o projeto de infraestrutura.
 - Soluções das tasks originais continuam nas pastas existentes; este diretório não entrega soluções.
 
 ## Ordem do treino
