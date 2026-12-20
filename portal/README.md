@@ -17,7 +17,7 @@ Abra **http://127.0.0.1:8765** na mesma máquina ou **http://IP-DA-MÁQUINA:8765
 1. Escolha **Simulado completo** A ou B.
 2. Clique **Preparar ambiente** (executa `scripts/simulado-preparar.sh A|B`).
 3. Resolva as questões no OpenShift, pelo console ou `oc`.
-4. Marque os checkboxes como lembretes pessoais. O tempo de 3 horas começa a contar quando a preparação termina (ou pelo botão ▶ no topo) e a faixa abaixo do cabeçalho mostra o tempo restante.
+4. Marque os checkboxes como lembretes pessoais. O tempo da prova (2 horas em A e B, 3 horas na C, 1h55 no Reforço final) começa a contar quando a preparação termina (ou pelo botão ▶ no topo) e a faixa abaixo do cabeçalho mostra o tempo restante.
 5. Clique **Validar simulado completo**. A correção usa `scripts/simulado-corrigir.sh A|B` e exibe a pontuação real.
 6. Para treino individual, escolha **Tarefas** e use **Preparar ambiente** / **Validar tarefa**. Cada tarefa tem um cronômetro progressivo próprio, sem limite de tempo.
 
@@ -28,7 +28,7 @@ Abra **http://127.0.0.1:8765** na mesma máquina ou **http://IP-DA-MÁQUINA:8765
 - **Não há autenticação**: qualquer um que alcance a porta pode preparar, validar e limpar namespaces com o login `oc` desta workstation. Restrinja a porta no firewall a redes confiáveis e não publique em Route.
 - Não pede nem armazena senha do OpenShift. Os subprocessos herdam o `KUBECONFIG` e `PATH` locais. A conta logada precisa de permissões adequadas para preparar e corrigir o lab.
 - Não executa comandos arbitrários enviados pelo navegador: somente os scripts permitidos com parâmetros enumerados.
-- Checkboxes, cronômetros e notas ficam no `localStorage` **deste navegador** e não alteram a nota. No simulado, o cronômetro é regressivo (3 h), pausa ao registrar a nota e para em 0:00:00 com um aviso, sem bloquear a validação. Na página **Nota final**, **Zerar todas as correções** apaga as notas de todas as variantes guardadas neste navegador; checklists e cronômetros ficam como estão.
+- Checkboxes, cronômetros e notas ficam no `localStorage` **deste navegador** e não alteram a nota. No simulado, o cronômetro é regressivo (2 h em A e B, 3 h na C, 1h55 no Reforço final), pausa ao registrar a nota e para em 0:00:00 com um aviso, sem bloquear a validação. Na página **Nota final**, **Zerar todas as correções** apaga as notas de todas as variantes guardadas neste navegador; checklists e cronômetros ficam como estão.
 - **Preparar** pode criar/alterar recursos do simulado. Use conscientemente e não reinicie a preparação no meio da prova.
 - O backend só lê enunciados, nunca serve `solucao.md`.
 - A validação existente pode ser mais restritiva do que equivalência funcional: este portal **não reescreve** os validadores do Pedro.

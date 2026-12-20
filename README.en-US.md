@@ -84,7 +84,7 @@ bash starta-portal.sh --no-update      # open http://127.0.0.1:8765
 
 Without `--no-update`, the script runs `git pull --ff-only` on the current branch before starting. The portal uses the machine's `oc` login, has **no authentication** and listens on all interfaces by default; on a network you do not trust, use `EX288_HOST=127.0.0.1 bash starta-portal.sh --no-update`.
 
-1. Under **Simulado** (mock exam), choose **Variante A, B or C** (or **Reforço final**) and click **Preparar ambiente** (prepare). The countdown timer is **3 h** (Reforço final: **1h55**) and starts when the preparation finishes.
+1. Under **Simulado** (mock exam), choose **Variante A, B or C** (or **Reforço final**) and click **Preparar ambiente** (prepare). The countdown timer is **2 h** for variants A and B, **3 h** for C and **1h55** for Reforço final, and starts when the preparation finishes.
 2. Solve the questions in the web console or with `oc`, reading the statement on the page itself. The checkboxes are just personal reminders and do not change the grade.
 3. Click **Validar simulado** (validate): the portal runs the grader, shows the score under **Nota final** and pauses the timer. The grade is proportional to the local grader's points (70% as a pass reference, a `HYPOTHESIS`); it is not the official criterion.
 4. **Limpar ambiente** (clean up) deletes the mock exam's projects (never Gitea or Nexus) and unchecks that variant's checklist; the recorded grade stays.
@@ -100,7 +100,7 @@ bash scripts/simulado-corrigir.sh A    # score per task and total (read-only)
 bash scripts/simulado-limpar.sh A      # removes the mock exam's projects
 ```
 
-Through the terminal, timing is up to you: [09-simulado/README.md](09-simulado/README.md) suggests 2 h for A and B (the real exam is 3 h in version 4.18). If a project disappears midway, recreate only what is missing: `SIM_ONLY="4 5" bash scripts/simulado-preparar.sh A` (task numbers; this gives their **initial** state back).
+Through the terminal, timing is up to you; use the same as the portal: 2 h for A and B (see [09-simulado/README.md](09-simulado/README.md)) and 3 h for C. If a project disappears midway, recreate only what is missing: `SIM_ONLY="4 5" bash scripts/simulado-preparar.sh A` (task numbers; this gives their **initial** state back).
 
 Final reinforcement (R1–R5, 1h55): `bash 11-reforco-final/preparar.sh`, `bash 11-reforco-final/validar.sh` and `bash 11-reforco-final/limpar.sh`.
 

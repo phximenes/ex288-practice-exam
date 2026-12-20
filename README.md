@@ -84,7 +84,7 @@ bash starta-portal.sh --no-update      # abra http://127.0.0.1:8765
 
 Sem `--no-update`, o script faz `git pull --ff-only` na branch atual antes de subir. O portal usa o login `oc` da máquina, **não tem autenticação** e escuta em todas as interfaces por padrão; em rede que não seja de confiança use `EX288_HOST=127.0.0.1 bash starta-portal.sh --no-update`.
 
-1. Em **Simulado**, escolha a **Variante A, B ou C** (ou o **Reforço final**) e clique em **Preparar ambiente**. O cronômetro regressivo é de **3 h** (Reforço final: **1h55**) e começa quando a preparação termina.
+1. Em **Simulado**, escolha a **Variante A, B ou C** (ou o **Reforço final**) e clique em **Preparar ambiente**. O cronômetro regressivo é de **2 h** nas variantes A e B, **3 h** na C e **1h55** no Reforço final, e começa quando a preparação termina.
 2. Resolva as questões pelo console web ou pelo `oc`, lendo o enunciado na própria página. Os checkboxes são só lembretes pessoais e não alteram a nota.
 3. Clique em **Validar simulado**: o portal roda o corretor, mostra a pontuação em **Nota final** e pausa o cronômetro. A nota é proporcional aos pontos do validador local (referência de 70% para aprovação, `HIPÓTESE`), não é o critério oficial.
 4. **Limpar ambiente** exclui os projetos do simulado (nunca o Gitea nem o Nexus) e desmarca o checklist da variante; a nota registrada continua.
@@ -100,7 +100,7 @@ bash scripts/simulado-corrigir.sh A    # pontuação por task e total (somente l
 bash scripts/simulado-limpar.sh A      # remove os projetos do simulado
 ```
 
-Pelo terminal o tempo é por sua conta: o [09-simulado/README.md](09-simulado/README.md) sugere 2 h para A e B (a prova real tem 3 h na versão 4.18). Se um projeto sumir no meio, recrie só o que faltou: `SIM_ONLY="4 5" bash scripts/simulado-preparar.sh A` (números das tasks; devolve o estado **inicial** delas).
+Pelo terminal o tempo é por sua conta; use os mesmos do portal: 2 h para A e B (veja o [09-simulado/README.md](09-simulado/README.md)) e 3 h para C. Se um projeto sumir no meio, recrie só o que faltou: `SIM_ONLY="4 5" bash scripts/simulado-preparar.sh A` (números das tasks; devolve o estado **inicial** delas).
 
 Reforço final (R1–R5, 1h55): `bash 11-reforco-final/preparar.sh`, `bash 11-reforco-final/validar.sh` e `bash 11-reforco-final/limpar.sh`.
 

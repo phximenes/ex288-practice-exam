@@ -3,8 +3,9 @@
 
 const $ = id => document.getElementById(id);
 const STORE = 'ex288-portal-v2';
-const EXAM_MS = 3 * 60 * 60 * 1000;
-const examDuration = () => state.variant === 'R' ? 115 * 60 * 1000 : EXAM_MS;
+// Minutos por variante, iguais aos enunciados e aos scripts de preparar: A e B 2 h, C 3 h, Reforço final 1h55.
+const EXAM_MIN = { A: 120, B: 120, C: 180, R: 115 };
+const examDuration = () => EXAM_MIN[state.variant] * 60 * 1000;
 const WARN_MS = 30 * 60 * 1000;
 const CRITICAL_MS = 10 * 60 * 1000;
 
