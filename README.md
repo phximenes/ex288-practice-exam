@@ -87,7 +87,7 @@ Sem `--no-update`, o script faz `git pull --ff-only` na branch atual antes de su
 1. Em **Simulado**, escolha a **Variante A, B ou C** (ou o **Reforço final**) e clique em **Preparar ambiente**. O cronômetro regressivo é de **3 h** (Reforço final: **1h55**) e começa quando a preparação termina.
 2. Resolva as questões pelo console web ou pelo `oc`, lendo o enunciado na própria página. Os checkboxes são só lembretes pessoais e não alteram a nota.
 3. Clique em **Validar simulado**: o portal roda o corretor, mostra a pontuação em **Nota final** e pausa o cronômetro. A nota é proporcional aos pontos do validador local (referência de 70% para aprovação, `HIPÓTESE`), não é o critério oficial.
-4. **Limpar ambiente** exclui os projetos do simulado (nunca o Gitea nem o Nexus).
+4. **Limpar ambiente** exclui os projetos do simulado (nunca o Gitea nem o Nexus) e desmarca o checklist da variante; a nota registrada continua.
 
 Em **Tarefas**, cada task tem preparar, validar e um cronômetro progressivo próprio. Mais detalhes em [portal/README.md](portal/README.md).
 

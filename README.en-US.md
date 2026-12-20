@@ -87,7 +87,7 @@ Without `--no-update`, the script runs `git pull --ff-only` on the current branc
 1. Under **Simulado** (mock exam), choose **Variante A, B or C** (or **Reforço final**) and click **Preparar ambiente** (prepare). The countdown timer is **3 h** (Reforço final: **1h55**) and starts when the preparation finishes.
 2. Solve the questions in the web console or with `oc`, reading the statement on the page itself. The checkboxes are just personal reminders and do not change the grade.
 3. Click **Validar simulado** (validate): the portal runs the grader, shows the score under **Nota final** and pauses the timer. The grade is proportional to the local grader's points (70% as a pass reference, a `HYPOTHESIS`); it is not the official criterion.
-4. **Limpar ambiente** (clean up) deletes the mock exam's projects (never Gitea or Nexus).
+4. **Limpar ambiente** (clean up) deletes the mock exam's projects (never Gitea or Nexus) and unchecks that variant's checklist; the recorded grade stays.
 
 Under **Tarefas** (tasks), each task has prepare, validate and its own count-up timer. More details in [portal/README.md](portal/README.md) (pt-BR).
 

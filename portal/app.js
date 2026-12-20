@@ -453,14 +453,21 @@ const LABEL = {
   validate: { run: 'Validando…', ok: 'Validação concluída', fail: 'A validação encontrou problemas' },
   cleanup: { run: 'Limpando…', ok: 'Ambiente limpo', fail: 'Falha ao limpar o ambiente' },
 };
+/* Limpar o ambiente desmarca o checklist do que foi limpo (a variante do simulado ou a tarefa). Nota e cronômetro ficam. */
+function clearChecks(prefix) {
+  Object.keys(state.checks).filter(k => k.startsWith(prefix)).forEach(k => delete state.checks[k]);
+  save();
+}
+
 async function action(kind) {
   const exam = state.mode === 'exam';
   const part = parts()[selIndex()];
+  const checksPrefix = exam ? 'exam:' + state.variant + ':' : 'task:' + part?.id + ':';
   const target = exam ? 'simulado ' + state.variant + (kind === 'prepare' ? ' — questão ' + (selIndex() + 1) : '') : 'tarefa ' + (part?.title || '') + ' (exercício ' + selectedExercise(part).id + ')';
   if (kind === 'cleanup') {
     const ok = await confirmDialog('Limpar ambiente?',
-      exam ? `Todos os namespaces do simulado ${state.variant} serão excluídos, inclusive o compartilhado. Gitea, Nexus e a nota registrada continuam.`
-           : `O namespace compartilhado por todos os exercícios da ${part.title} será excluído. Gitea e Nexus continuam.`, 'Excluir namespaces');
+      exam ? `Todos os namespaces do simulado ${state.variant} serão excluídos, inclusive o compartilhado. Gitea, Nexus e a nota registrada continuam. Os itens marcados no checklist desta variante serão desmarcados.`
+           : `O namespace compartilhado por todos os exercícios da ${part.title} será excluído. Gitea e Nexus continuam. Os itens marcados no checklist desta tarefa serão desmarcados.`, 'Excluir namespaces');
     if (!ok) return;
   }
   if (kind === 'prepare' && exam && elapsed(currentTimer()) > 0) {
@@ -490,6 +497,7 @@ async function action(kind) {
         msg = 'Nota registrada e cronômetro pausado. Veja o resultado em Nota final.';
         state.page = 'grade'; save();
       }
+      if (kind === 'cleanup') { clearChecks(checksPrefix); msg = 'Script finalizado sem erros. O checklist foi desmarcado.'; }
       showAlert('success', LABEL[kind].ok, msg, log);
     } else {
       const reason = d.error && !d.output ? d.error : 'O script terminou com erro (exit ' + (d.code ?? r.status) + '). Confira a saída.';
