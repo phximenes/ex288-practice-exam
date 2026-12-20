@@ -30,7 +30,7 @@ objects:
         from:
           kind: ImageStreamTag
           namespace: openshift
-          name: nodejs:20-ubi9
+          name: nodejs:22-ubi9
         env:
         - name: npm_config_registry
           value: ${NPM_REGISTRY}

@@ -18,7 +18,7 @@ source_build() {
   eq "$1" bc "$2" '{.spec.strategy.type}' Source &&
   eq "$1" bc "$2" '{.spec.source.git.uri}' "$(git_url "$3")" &&
   eq "$1" bc "$2" '{.spec.source.sourceSecret.name}' git-creds &&
-  eq "$1" bc "$2" '{.spec.strategy.sourceStrategy.from.name}' nodejs:20-ubi9 &&
+  eq "$1" bc "$2" '{.spec.strategy.sourceStrategy.from.name}' nodejs:22-ubi9 &&
   build_complete "$1" "$2" && ready "$1" "$2" 1
 }
 npm() { eq "$1" bc "$2" '{.spec.strategy.sourceStrategy.env[?(@.name=="npm_config_registry")].value}' "$(nexus_url)/repository/npm-public/"; }

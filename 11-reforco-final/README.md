@@ -10,7 +10,7 @@ Utilize o namespace **`jasper`** para esta atividade.
 
 Use o repositório privado **`ex288/webapp.git`**.
 
-1. Publique a branch **`dev`** com o builder `openshift/nodejs:20-ubi9`, estratégia Source e Secret `git-creds`.
+1. Publique a branch **`dev`** com o builder `openshift/nodejs:22-ubi9`, estratégia Source e Secret `git-creds`.
 2. Nomeie a aplicação e a Route **`reforco-s2i`**.
 3. Configure em runtime **`APP_MESSAGE=reforco-dev`**.
 

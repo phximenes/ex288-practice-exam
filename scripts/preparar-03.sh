@@ -10,7 +10,7 @@ git_resolve_env
 oc create secret generic git-creds -n "$NS" --type=kubernetes.io/basic-auth \
   --from-literal=username="$(git_user)" --from-literal=password="$(git_pass)" --dry-run=client -o yaml | oc apply -n "$NS" -f - >/dev/null
 if ! exists "$NS" bc s2i-broken; then
-  oc new-app -n "$NS" --name s2i-broken --source-secret git-creds --image-stream openshift/nodejs:20-ubi9 \
+  oc new-app -n "$NS" --name s2i-broken --source-secret git-creds --image-stream openshift/nodejs:22-ubi9 \
     --build-env npm_config_registry=http://127.0.0.1:9/ --code "$(git_url webapp-s2i)" >/dev/null
 fi
 echo "Projeto $NS pronto. s2i-broken foi criado com um registry npm invalido (o build vai falhar: e o exercicio E3)."

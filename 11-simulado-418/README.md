@@ -5,7 +5,7 @@ Este material **complementa**, sem substituir, as oito tasks e scripts já exist
 ## Regra de segurança e compatibilidade
 
 - Runtime-alvo: CRC / OpenShift **4.18.2**.
-- Builder Node.js: **`openshift/nodejs:20-ubi9`** (não 22).
+- Builder Node.js: **`openshift/nodejs:22-ubi9`**.
 - Infra: Gitea e Nexus **já existentes** no projeto `ex288-v3-infra`.
 - **Não rode `scripts/infra-up.sh` apenas para iniciar o simulado**: ele faz force-push nos cinco repositórios de treinamento e pode sobrescrever alterações suas no Gitea.
 - Use `bash scripts/checar-infra.sh` para verificar a infra; `bash scripts/credenciais.sh --show` para consultar credenciais locais.
