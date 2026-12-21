@@ -9,7 +9,7 @@ Os testes HTTP abaixo usam `curl --resolve` para o CRC (IP padrão `127.0.0.1`).
 Utilize o namespace **amber**.
 
 1. Disponibilize a aplicação **atlas** a partir da branch `dev` do repositório privado `webapp`, utilizando a imagem de construção `openshift/nodejs:22-ubi9` e as credenciais já disponíveis no Secret `git-creds`.
-2. Durante a construção da imagem, as dependências npm devem ser obtidas do repositório `npm-public` do Nexus.
+2. Durante a construção da imagem, as dependências npm devem ser obtidas do repositório `npm-public` do Nexus. Configure o endereço desse repositório no BuildConfig, na variável de ambiente de build `npm_config_registry`.
 3. A aplicação deve receber a variável de ambiente `APP_MESSAGE` com o valor `atlas-c`.
 4. Exponha o serviço por uma Route HTTP chamada `atlas` e uma segunda Route, `atlas-tls`, com terminação TLS edge e redirecionamento de HTTP para HTTPS.
 5. As respostas da aplicação devem identificar a branch `dev` e apresentar a mensagem `atlas-c`.
@@ -52,7 +52,7 @@ curl -fsS -k --resolve "$HOST:443:${ROUTE_IP:-127.0.0.1}" "https://$HOST/"
 Utilize o namespace **jade**.
 
 1. Disponibilize a aplicação `mosaic` a partir do repositório privado `webapp-s2i`, utilizando a estratégia Source, o builder `openshift/nodejs:22-ubi9` e o Secret `git-creds`.
-2. O processo de construção deve utilizar o repositório `npm-public` do Nexus como registry npm.
+2. O processo de construção deve utilizar o repositório `npm-public` do Nexus como registry npm. Configure o endereço desse repositório no BuildConfig, na variável de ambiente de build `npm_config_registry`.
 3. A aplicação em execução deve receber a variável `APP_MESSAGE` com o valor `mosaic-c`, independentemente da configuração padrão do repositório.
 4. Exponha a aplicação por uma Route HTTP chamada `mosaic`. O endpoint `/` deve apresentar a mensagem `mosaic-c` e `/build-info` deve identificar o Nexus utilizado durante a construção.
 
