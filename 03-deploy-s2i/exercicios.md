@@ -16,7 +16,7 @@ curl -fsS "http://$HOST/"
 **Retorno esperado:** `"message":"from-s2i-environment"`.
 
 **E2 — Dependências pelo mirror do Nexus.**
-Crie **`s2i-nexus`** da mesma forma, mas faça o `npm install` do build usar o repositório **`npm-public`** do Nexus (variável de **build**, não de runtime). O `/build-info` deve exibir o endereço do Nexus em `registry=`.
+Crie **`s2i-nexus`** da mesma forma, mas faça o `npm install` do build usar o repositório **`npm-public`** do Nexus, pela variável de **build** **`npm_config_registry`** no BuildConfig (não é variável de runtime). O `/build-info` deve exibir o endereço do Nexus em `registry=`.
 
 **Teste com curl (E2):**
 ```bash
