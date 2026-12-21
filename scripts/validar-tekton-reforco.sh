@@ -7,7 +7,13 @@ case "$NS" in tekton-reforco|phoenix) ;; *) die "namespace invalido" ;; esac
 MAVEN=http://nexus.ex288-v3-infra.svc:8081/repository/maven-public/
 run_ok() { [ "$(val "$NS" pipelinerun "$1" '{.status.conditions[?(@.type=="Succeeded")].status}')" = True ]; }
 run_param() { [ "$(val "$NS" pipelinerun "$1" '{.spec.params[?(@.name=="maven-url")].value}')" = "$MAVEN" ]; }
-log_has() { oc logs -n "$NS" -l "tekton.dev/pipelineRun=$1,tekton.dev/pipelineTask=$2" -c "step-$3" --tail=-1 | grep -Fq "$4"; }
+# Le o log inteiro antes de procurar. Com pipefail, "oc logs | grep -q" da falso FAIL em log longo:
+# o grep sai no primeiro acerto, o oc logs recebe SIGPIPE (141) e o pipe inteiro conta como erro.
+log_has() {
+  local out
+  out="$(oc logs -n "$NS" -l "tekton.dev/pipelineRun=$1,tekton.dev/pipelineTask=$2" -c "step-$3" --tail=-1)" || return 1
+  grep -Fq -- "$4" <<< "$out"
+}
 maven_ok() { log_has "$1" maven-build package "$MAVEN"; }
 artifact_ok() { log_has "$1" validate check ARTIFACT_OK; }
 trigger_run() {
